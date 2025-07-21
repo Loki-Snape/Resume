@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mridul Jha - Professional Resume</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            /* Mimic LaTeX margins */
+            padding: 2cm; /* Approx 2cm top/bottom/left/right */
+            margin: 0;
+            box-sizing: border-box;
+            min-height: 100vh; /* Ensure body takes full height for positioning */
+            color: black; /* Default to black text */
+            background-color: white; /* Default to white background */
+        }
+
+        /* Custom styles for LaTeX-like layout */
+        .header-contact-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.85rem; /* Smaller font for contact details */
+            color: black; /* Always black for icons and text in header */
+        }
+        .header-contact-item {
+            display: inline-flex;
+            align-items: center;
+            margin: 0 0.5rem; /* Compact spacing */
+            white-space: nowrap;
+        }
+        .header-contact-item i {
+            margin-right: 0.2em; /* Smaller space for icon */
+            color: black; /* Ensure icons are black */
+        }
+        .header-contact-item a {
+            color: black; /* Ensure links are black */
+            text-decoration: none; /* No underline by default */
+        }
+        .header-contact-item a:hover {
+            text-decoration: underline; /* Underline on hover */
+        }
+
+        .section-title-line {
+            border-bottom: 1.5px solid black; /* Thinner, black line */
+            padding-bottom: 0.2rem; /* Reduced padding */
+            margin-bottom: 0.7rem; /* Reduced margin */
+            font-size: 1.25rem; /* Smaller section title */
+            font-weight: bold;
+            color: black; /* Ensure section titles are black */
+        }
+
+        .two-column-entry {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.1rem; /* Very small space between entries */
+        }
+        .two-column-entry .left-content {
+            flex-grow: 1;
+        }
+        .two-column-entry .right-content {
+            flex-shrink: 0;
+            text-align: right;
+            margin-left: 1rem; /* Space between left and right content */
+            font-style: italic; /* Italicize right content */
+            color: black; /* Ensure dates are black */
+        }
+
+        .highlights {
+            list-style-type: disc;
+            margin-left: 1.2rem; /* Adjusted for tighter spacing */
+            padding-left: 0;
+            margin-top: 0.1rem; /* Reduced top margin */
+            margin-bottom: 0.3rem; /* Reduced bottom margin */
+            font-size: 0.95rem; /* Slightly smaller text for bullet points */
+            color: black; /* Ensure bullet points are black */
+        }
+        .highlights li {
+            margin-bottom: 0.1rem; /* Very small space between list items */
+        }
+        .highlights strong {
+            font-weight: 600; /* Slightly bolder for strong tags */
+        }
+
+        /* Remove default Tailwind card styling */
+        section, header {
+            background-color: transparent;
+            border: none;
+            box-shadow: none;
+            padding: 0; /* Remove padding */
+            margin-bottom: 1.5rem; /* Consistent spacing between sections */
+        }
+        header {
+            margin-bottom: 1.5rem; /* Space after header */
+            padding-bottom: 0; /* Remove padding */
+        }
+        main {
+            padding-top: 0.5rem; /* Small top padding for main content */
+        }
+
+        .last-updated {
+            position: absolute;
+            top: 1rem;
+            right: 2rem;
+            font-size: 0.75rem;
+            color: #6b7280; /* gray-500 */
+        }
+
+        /* Specific text color for main body text to be black */
+        .text-gray-700, .text-gray-600 {
+            color: black !important;
+        }
+        .text-indigo-600-light-mode {
+             color: black !important; /* Ensure links and sub-headings are black */
+        }
+        .text-indigo-700-light-mode {
+            color: black !important; /* Ensure main name and section titles are black */
+        }
+
+        /* Hide dark mode toggle for print (though it's removed now) */
+        @media print {
+            body {
+                background-color: white !important;
+                color: black !important;
+                padding: 2cm !important; /* Ensure print margins are consistent */
+            }
+            .text-gray-800, .text-gray-600, .text-gray-700,
+            .text-indigo-600-light-mode, .text-indigo-700-light-mode,
+            .two-column-entry .right-content, .highlights, .header-contact-item i, .header-contact-item a {
+                color: black !important;
+            }
+            .section-title-line {
+                border-color: black !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 relative">
+    <div class="container mx-auto max-w-4xl">
+        <!-- Last Updated Text -->
+        <div class="last-updated">
+            <p>Last updated in July 2025</p>
+        </div>
+
+        <header class="text-center mb-8">
+            <h1 class="text-4xl font-extrabold text-indigo-700-light-mode mb-2">Mridul Jha</h1>
+            <p class="text-lg text-gray-600">Third-Year B.Tech Student | Computer Science & Engineering</p>
+            <div class="mt-4 header-contact-container">
+                <span class="header-contact-item"><i class="fas fa-map-marker-alt"></i>Sehore</span>
+                <span class="header-contact-item"><a href="mailto:himriduljha11@gmail.com"><i class="far fa-envelope"></i>himriduljha11@gmail.com</a></span>
+                <span class="header-contact-item"><a href="tel:+919934251701"><i class="fas fa-phone"></i>+91 9934251701</a></span>
+                <span class="header-contact-item"><a href="https://www.linkedin.com/in/mridul-jha/" target="_blank"><i class="fab fa-linkedin-in"></i>mridul-jha</a></span>
+                <span class="header-contact-item"><a href="https://github.com/Loki-Snape" target="_blank"><i class="fab fa-github"></i>Loki-Snape</a></span>
+            </div>
+        </header>
+
+        <main class="space-y-6">
+            <!-- Summary Section -->
+            <section>
+                <h2 class="section-title-line text-indigo-700-light-mode">Summary</h2>
+                <p class="text-gray-700 leading-relaxed">
+                    A third-year B.Tech student specializing in Computer Science & Engineering, with a strong foundation in web development technologies like HTML, CSS, and JavaScript. Passionate about solving problems creatively and eager to use programming skills in real-world situations.
+                </p>
+            </section>
+
+            <!-- Education Section -->
+            <section>
+                <h2 class="section-title-line text-indigo-700-light-mode">Education</h2>
+
+                <div class="mb-2">
+                    <div class="two-column-entry">
+                        <div class="left-content">
+                            <h3 class="font-semibold text-gray-800">Bachelor of Technology (B.Tech)</h3>
+                            <p class="text-indigo-600-light-mode">VIT Bhopal University</p>
+                        </div>
+                        <div class="right-content text-indigo-600-light-mode">
+                            <p>Bhopal</p>
+                            <p>August 2023 - June 2027</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Experience Section -->
+            <section>
+                <h2 class="section-title-line text-indigo-700-light-mode">Experience</h2>
+
+                <div class="mb-2">
+                    <div class="two-column-entry">
+                        <div class="left-content">
+                            <h3 class="font-semibold text-gray-800">Data Analyst Associate Intern</h3>
+                            <p class="text-indigo-600-light-mode">Excelerate - Internship</p>
+                        </div>
+                        <div class="right-content text-indigo-600-light-mode">
+                            <p>July 2025 - Present</p>
+                        </div>
+                    </div>
+                    <ul class="highlights text-gray-700">
+                        <li><strong>Focused on</strong> Data Science and Data Analysis.</li>
+                        <li>Offer Letter: <a href="https://drive.google.com/file/d/18lJCifejouWaaIov_y_i6IfZcpAx-TRm/view?usp=sharing" target="_blank" class="hover:underline">Link to Offer Letter</a></li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Projects Section -->
+            <section>
+                <h2 class="section-title-line text-indigo-700-light-mode">Projects</h2>
+
+                <div class="mb-2">
+                    <div class="two-column-entry">
+                        <div class="left-content">
+                            <h3 class="font-semibold text-gray-800">People Counting in Crowd with Night Vision</h3>
+                        </div>
+                        <div class="right-content text-indigo-600-light-mode">
+                            <p>September 2024 - January 2025</p>
+                        </div>
+                    </div>
+                    <ul class="highlights text-gray-700">
+                        <li><strong>Developed</strong> a project that used night vision technology to count people in a crowd.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Key Achievements Section -->
+            <section>
+                <h2 class="section-title-line text-indigo-700-light-mode">Key Achievements</h2>
+                <ul class="highlights text-gray-700">
+                    <li>Achieved 10th Rank in the Golden Pen Award hosted by pratilipi.com.</li>
+                </ul>
+            </section>
+
+            <!-- Skills Section -->
+            <section>
+                <h2 class="section-title-line text-indigo-700-light-mode">Skills</h2>
+                <div class="grid grid-cols-1 gap-1 text-gray-700 text-sm">
+                    <p><strong>Programming Languages:</strong> C++, HTML, CSS, JavaScript</p>
+                </div>
+            </section>
+
+            <!-- Certifications Section -->
+            <section>
+                <h2 class="section-title-line text-indigo-700-light-mode">Certifications</h2>
+                <ul class="highlights text-gray-700">
+                    <li>Career Essentials in Software Development (<a href="https://www.linkedin.com/learning/certificates/9d914a546eccd94693b349c57f410e8678c5e9b7dc7ce5d383e1b974b87b21bb" target="_blank" class="hover:underline">Certificate</a>) (Issued by: Microsoft and LinkedIn)</li>
+                    <li>NPTEL Online Certification (<a href="https://internalapp.nptel.ac.in/NOC/NOC25/SEM1/Ecertificates/106/noc25-cs46/Course/NPTEL25CS46S44380011204389045.pdf" target="_blank" class="hover:underline">Certificate</a>) (Issued by: NPTEL)</li>
+                    <li>GEN AI Using IBM Watsonx (<a href="https://courses.vit.skillsnetwork.site/certificates/d82faf0347794a2596197a7b2feeaed9" target="_blank" class="hover:underline">Certificate</a>) (Issued by: IBM)</li>
+                </ul>
+            </section>
+
+            <!-- Interests Section -->
+            <section>
+                <h2 class="section-title-line text-indigo-700-light-mode">Interests</h2>
+                <ul class="highlights text-gray-700">
+                    <li>PR and Outreach Lead at Software Development Club: Involved in community development through outreach programs and the promotion of software solutions.</li>
+                </ul>
+            </section>
+        </main>
+
+        <footer class="text-center mt-8 p-4 text-gray-600 text-sm">
+            <p>&copy; 2025 Mridul Jha. All rights reserved.</p>
+        </footer>
+    </div>
+</body>
+</html>
