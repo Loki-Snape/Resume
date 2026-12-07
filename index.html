@@ -1,271 +1,774 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mridul Jha - Professional Resume</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Font Awesome for Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            /* Mimic LaTeX margins */
-            padding: 2cm; /* Approx 2cm top/bottom/left/right */
-            margin: 0;
-            box-sizing: border-box;
-            min-height: 100vh; /* Ensure body takes full height for positioning */
-            color: black; /* Default to black text */
-            background-color: white; /* Default to white background */
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mridul Jha - Full Stack Developer Resume</title>
+  <!-- Load Google Font 'Inter' & 'Carlito' (metric-compatible with Calibri) for crisp cross-platform rendering -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-        /* Custom styles for LaTeX-like layout */
-        .header-contact-container {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            align-items: center;
-            font-size: 0.85rem; /* Smaller font for contact details */
-            color: black; /* Always black for icons and text in header */
-        }
-        .header-contact-item {
-            display: inline-flex;
-            align-items: center;
-            margin: 0 0.5rem; /* Compact spacing */
-            white-space: nowrap;
-        }
-        .header-contact-item i {
-            margin-right: 0.2em; /* Smaller space for icon */
-            color: black; /* Ensure icons are black */
-        }
-        .header-contact-item a {
-            color: black; /* Ensure links are black */
-            text-decoration: none; /* No underline by default */
-        }
-        .header-contact-item a:hover {
-            text-decoration: underline; /* Underline on hover */
-        }
+  <style>
+    /* ==========================================================================
+       1. CSS RESET & DOCUMENT VARIABLES
+       ========================================================================== */
+    :root {
+      --bg-viewport: #e8eaed;
+      --bg-paper: #ffffff;
+      --text-primary: #111827;
+      --text-secondary: #374151;
+      --accent-navy: #1f4e78;
+      --accent-navy-dark: #1a4971;
+      --link-blue: #1155cc;
+      --rule-color: #1f4e78;
+      --font-resume: 'Calibri', 'Carlito', 'Segoe UI', Arial, sans-serif;
+    }
 
-        .section-title-line {
-            border-bottom: 1.5px solid black; /* Thinner, black line */
-            padding-bottom: 0.2rem; /* Reduced padding */
-            margin-bottom: 0.7rem; /* Reduced margin */
-            font-size: 1.25rem; /* Smaller section title */
-            font-weight: bold;
-            color: black; /* Ensure section titles are black */
-        }
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-        .two-column-entry {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 0.1rem; /* Very small space between entries */
-        }
-        .two-column-entry .left-content {
-            flex-grow: 1;
-        }
-        .two-column-entry .right-content {
-            flex-shrink: 0;
-            text-align: right;
-            margin-left: 1rem; /* Space between left and right content */
-            font-style: italic; /* Italicize right content */
-            color: black; /* Ensure dates are black */
-        }
+    html {
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
 
-        .highlights {
-            list-style-type: disc;
-            margin-left: 1.2rem; /* Adjusted for tighter spacing */
-            padding-left: 0;
-            margin-top: 0.1rem; /* Reduced top margin */
-            margin-bottom: 0.3rem; /* Reduced bottom margin */
-            font-size: 0.95rem; /* Slightly smaller text for bullet points */
-            color: black; /* Ensure bullet points are black */
-        }
-        .highlights li {
-            margin-bottom: 0.1rem; /* Very small space between list items */
-        }
-        .highlights strong {
-            font-weight: 600; /* Slightly bolder for strong tags */
-        }
+    body {
+      background-color: var(--bg-viewport);
+      color: var(--text-primary);
+      font-family: var(--font-resume);
+      line-height: 1.24;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 12px 40px;
+      min-height: 100vh;
+    }
 
-        /* Remove default Tailwind card styling */
-        section, header {
-            background-color: transparent;
-            border: none;
-            box-shadow: none;
-            padding: 0; /* Remove padding */
-            margin-bottom: 1.5rem; /* Consistent spacing between sections */
-        }
-        header {
-            margin-bottom: 1.5rem; /* Space after header */
-            padding-bottom: 0; /* Remove padding */
-        }
-        main {
-            padding-top: 0.5rem; /* Small top padding for main content */
-        }
+    /* ==========================================================================
+       2. FLOATING PRINT ACTION BAR (Hidden in Print / PDF Export)
+       ========================================================================== */
+    .print-toolbar {
+      position: fixed;
+      top: 16px;
+      right: 20px;
+      z-index: 100;
+      display: flex;
+      gap: 8px;
+    }
 
-        .last-updated {
-            position: absolute;
-            top: 1rem;
-            right: 2rem;
-            font-size: 0.75rem;
-            color: #6b7280; /* gray-500 */
-        }
+    .print-btn {
+      background-color: var(--accent-navy);
+      color: #ffffff;
+      border: 1px solid var(--accent-navy-dark);
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(31, 78, 120, 0.22);
+      transition: background-color 0.15s ease, transform 0.1s ease;
+    }
 
-        /* Specific text color for main body text to be black */
-        .text-gray-700, .text-gray-600 {
-            color: black !important;
-        }
-        .text-indigo-600-light-mode {
-             color: black !important; /* Ensure links and sub-headings are black */
-        }
-        .text-indigo-700-light-mode {
-            color: black !important; /* Ensure main name and section titles are black */
-        }
+    .print-btn:hover {
+      background-color: var(--accent-navy-dark);
+      transform: translateY(-1px);
+    }
 
-        /* Hide dark mode toggle for print (though it's removed now) */
-        @media print {
-            body {
-                background-color: white !important;
-                color: black !important;
-                padding: 2cm !important; /* Ensure print margins are consistent */
-            }
-            .text-gray-800, .text-gray-600, .text-gray-700,
-            .text-indigo-600-light-mode, .text-indigo-700-light-mode,
-            .two-column-entry .right-content, .highlights, .header-contact-item i, .header-contact-item a {
-                color: black !important;
-            }
-            .section-title-line {
-                border-color: black !important;
-            }
-        }
-    </style>
+    .print-btn:active {
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       3. A4 / LETTER RESUME SHEET CONTAINER
+       ========================================================================== */
+    .resume-page {
+      width: 100%;
+      max-width: 210mm;
+      min-height: 297mm;
+      background-color: var(--bg-paper);
+      padding: 10mm 14mm;
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12), 0 1px 3px rgba(0, 0, 0, 0.08);
+      font-size: 9.6pt;
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       4. HEADER SECTION (Centered Navy & Classic Typography)
+       ========================================================================== */
+    .resume-header {
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    .candidate-name {
+      font-size: 21pt;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.08;
+      color: var(--accent-navy);
+      margin-bottom: 2px;
+    }
+
+    .header-line {
+      font-size: 9.4pt;
+      line-height: 1.25;
+      color: var(--text-primary);
+    }
+
+    .header-line a {
+      color: var(--link-blue);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      text-decoration-thickness: 0.75px;
+      transition: color 0.12s ease;
+    }
+
+    .header-line a:hover {
+      color: var(--accent-navy-dark);
+      text-decoration-thickness: 1.3px;
+    }
+
+    .link-sep {
+      margin: 0 5px;
+      color: var(--text-secondary);
+    }
+
+    .role-banner {
+      text-align: center;
+      font-weight: 700;
+      font-size: 9.55pt;
+      margin-top: 3px;
+      margin-bottom: 4px;
+      letter-spacing: 0.005em;
+      color: var(--accent-navy);
+    }
+
+    /* ==========================================================================
+       5. SECTION HEADINGS & HORIZONTAL RULES
+       ========================================================================== */
+    .resume-section {
+      margin-top: 5.5px;
+    }
+
+    .section-title {
+      font-size: 10pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.025em;
+      color: var(--accent-navy);
+      border-bottom: 1.15px solid var(--rule-color);
+      padding-bottom: 1px;
+      margin-bottom: 3.5px;
+      line-height: 1.15;
+    }
+
+    /* ==========================================================================
+       6. PROFESSIONAL SUMMARY
+       ========================================================================== */
+    .summary-text {
+      font-size: 9.45pt;
+      line-height: 1.24;
+      text-align: left;
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       7. TECHNICAL SKILLS (CSS Grid with Fixed Label Column for Aligned Colons)
+       ========================================================================== */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 96px 10px 1fr;
+      row-gap: 1px;
+      font-size: 9.4pt;
+      line-height: 1.22;
+    }
+
+    .skills-label {
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .skills-colon {
+      font-weight: 700;
+      color: var(--text-primary);
+      text-align: left;
+    }
+
+    .skills-value {
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       8. FEATURED SOFTWARE & GAME PROJECTS
+       ========================================================================== */
+    .project-item {
+      margin-bottom: 4.5px;
+    }
+
+    .project-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .entry-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      line-height: 1.18;
+    }
+
+    .entry-title-left {
+      font-weight: 700;
+      font-size: 9.65pt;
+      color: var(--accent-navy);
+    }
+
+    .entry-title-left a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .entry-title-left a:hover {
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .entry-meta-right {
+      font-style: italic;
+      font-size: 9.15pt;
+      color: var(--text-secondary);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .project-subtitle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-style: italic;
+      font-size: 9.25pt;
+      color: var(--text-secondary);
+      margin-top: 0.5px;
+      margin-bottom: 1.5px;
+      line-height: 1.16;
+    }
+
+    /* ==========================================================================
+       9. BULLET LISTS (Compact ATS Resume Bullets)
+       ========================================================================== */
+    .resume-bullets {
+      list-style: none;
+      padding-left: 14px;
+      margin: 0;
+    }
+
+    .resume-bullets li {
+      position: relative;
+      font-size: 9.35pt;
+      line-height: 1.21;
+      margin-bottom: 1.2px;
+      color: var(--text-primary);
+    }
+
+    .resume-bullets li:last-child {
+      margin-bottom: 0;
+    }
+
+    .resume-bullets li::before {
+      content: "•";
+      position: absolute;
+      left: -11px;
+      top: 0;
+      font-size: 9.4pt;
+      line-height: 1.2;
+      color: var(--accent-navy);
+    }
+
+    /* ==========================================================================
+       10. EXPERIENCE & LEADERSHIP
+       ========================================================================== */
+    .exp-item {
+      margin-bottom: 4.5px;
+    }
+
+    .exp-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .exp-role {
+      font-weight: 700;
+      font-size: 9.6pt;
+      color: var(--text-primary);
+    }
+
+    .exp-date {
+      font-weight: 700;
+      font-size: 9.2pt;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .exp-sub-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-style: italic;
+      font-size: 9.25pt;
+      color: var(--text-secondary);
+      margin-bottom: 1.5px;
+      line-height: 1.16;
+    }
+
+    /* ==========================================================================
+       11. EDUCATION
+       ========================================================================== */
+    .edu-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      line-height: 1.18;
+    }
+
+    .edu-school {
+      font-weight: 700;
+      font-size: 9.6pt;
+      color: var(--text-primary);
+    }
+
+    .edu-date {
+      font-weight: 700;
+      font-size: 9.2pt;
+      color: var(--text-primary);
+    }
+
+    .edu-sub-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-style: italic;
+      font-size: 9.25pt;
+      color: var(--text-secondary);
+      line-height: 1.18;
+    }
+
+    .edu-gpa {
+      font-style: normal;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .edu-coursework {
+      font-size: 9.25pt;
+      line-height: 1.18;
+      margin-top: 1px;
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       12. CERTIFICATIONS, INTERESTS, ACHIEVEMENTS, LANGUAGES
+       ========================================================================== */
+    .compact-list {
+      list-style: none;
+      padding-left: 14px;
+      margin: 0;
+    }
+
+    .compact-list li {
+      position: relative;
+      font-size: 9.3pt;
+      line-height: 1.19;
+      margin-bottom: 1px;
+      color: var(--text-primary);
+    }
+
+    .compact-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .compact-list li::before {
+      content: "•";
+      position: absolute;
+      left: -11px;
+      top: 0;
+      font-size: 9.3pt;
+      line-height: 1.18;
+      color: var(--accent-navy);
+    }
+
+    .compact-list a {
+      color: var(--link-blue);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      text-decoration-thickness: 0.75px;
+    }
+
+    .compact-list a:hover {
+      color: var(--accent-navy-dark);
+    }
+
+    /* ==========================================================================
+       13. RESPONSIVE VIEWPORT ADAPTATIONS (Mobile & Tablet)
+       ========================================================================== */
+    @media screen and (max-width: 720px) {
+      body {
+        padding: 52px 8px 24px;
+      }
+
+      .print-toolbar {
+        top: 10px;
+        right: 10px;
+      }
+
+      .resume-page {
+        padding: 18px 16px;
+        min-height: auto;
+      }
+
+      .entry-header-row,
+      .exp-sub-row,
+      .edu-top-row,
+      .edu-sub-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1px;
+      }
+
+      .entry-meta-right {
+        text-align: left;
+        white-space: normal;
+      }
+
+      .skills-grid {
+        grid-template-columns: 84px 10px 1fr;
+      }
+    }
+
+    /* ==========================================================================
+       14. PRINT / PDF EXPORT STYLES (Exact 1-Page Sheet Output)
+       ========================================================================== */
+    @page {
+      size: A4 portrait;
+      margin: 8mm 12mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html,
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        min-height: auto !important;
+        display: block !important;
+      }
+
+      .print-toolbar {
+        display: none !important;
+      }
+
+      .resume-page {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-height: auto !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+        page-break-after: avoid;
+        break-after: avoid;
+      }
+
+      .candidate-name,
+      .role-banner,
+      .section-title,
+      .entry-title-left {
+        color: #1f4e78 !important;
+      }
+
+      .section-title {
+        border-bottom-color: #1f4e78 !important;
+      }
+
+      a {
+        color: #1155cc !important;
+      }
+    }
+  </style>
 </head>
-<body class="bg-gray-50 text-gray-800 relative">
-    <div class="container mx-auto max-w-4xl">
-        <!-- Last Updated Text -->
-        <div class="last-updated">
-            <p>Last updated in July 2025</p>
+<body>
+  <!-- Subtle Print / Save PDF Button (Automatically hidden during print) -->
+  <div class="print-toolbar" aria-label="Document Actions">
+    <button type="button" class="print-btn" onclick="window.print()" title="Print or Save as 1-Page PDF">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="6 9 6 2 18 2 18 9"></polyline>
+        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+        <rect x="6" y="14" width="12" height="8"></rect>
+      </svg>
+      Print / Save PDF
+    </button>
+  </div>
+
+  <!-- ========================================================================
+       EXACT 1-PAGE RESUME DOCUMENT CONTAINER
+       ======================================================================== -->
+  <main class="resume-page" role="document" aria-label="Resume of Mridul Jha">
+
+    <!-- HEADER -->
+    <header class="resume-header">
+      <h1 class="candidate-name">Mridul Jha</h1>
+      <div class="header-line">
+        Phone: +91 99342 51701 | Darbhanga, Bihar, India
+      </div>
+      <div class="header-line">
+        Email: <a href="mailto:himriduljha11@gmail.com">himriduljha11@gmail.com</a>
+      </div>
+      <nav class="header-line" aria-label="Profile Links">
+        <a href="https://www.linkedin.com/in/mridul-jha/" target="_blank" rel="noopener noreferrer">LinkedIn</a><span class="link-sep">|</span><a href="https://github.com/Loki-Snape" target="_blank" rel="noopener noreferrer">GitHub</a><span class="link-sep">|</span><a href="https://leetcode.com/u/Loki_Jaleel/" target="_blank" rel="noopener noreferrer">LeetCode</a>
+      </nav>
+      <div class="role-banner">
+        Full Stack Developer | React.js | Node.js | Express.js | PostgreSQL | Socket.io | JavaScript
+      </div>
+    </header>
+
+    <!-- PROFESSIONAL SUMMARY -->
+    <section class="resume-section" aria-labelledby="sec-summary">
+      <h2 id="sec-summary" class="section-title">PROFESSIONAL SUMMARY</h2>
+      <p class="summary-text">
+        Computer Science undergraduate (8.96 CGPA) focused on full-stack web development. Shipped multiple production-style applications using
+        React, Node.js/Express, and PostgreSQL, including server-authoritative game systems, Socket.io-based real-time synchronization, and
+        transactional database workflows. Strong in JavaScript, DSA, REST APIs, and PostgreSQL.
+      </p>
+    </section>
+
+    <!-- TECHNICAL SKILLS -->
+    <section class="resume-section" aria-labelledby="sec-skills">
+      <h2 id="sec-skills" class="section-title">TECHNICAL SKILLS</h2>
+      <div class="skills-grid">
+        <div class="skills-label">Languages</div>
+        <div class="skills-colon">:</div>
+        <div class="skills-value">JavaScript (ES6+), C++, Python (Basics), HTML5, CSS3</div>
+
+        <div class="skills-label">Frontend</div>
+        <div class="skills-colon">:</div>
+        <div class="skills-value">React.js, EJS, Tailwind CSS, HTML5 Canvas, Bootstrap</div>
+
+        <div class="skills-label">Backend</div>
+        <div class="skills-colon">:</div>
+        <div class="skills-value">Node.js, Express.js, REST APIs, Socket.io/WebSockets, Node-Cron</div>
+
+        <div class="skills-label">Databases</div>
+        <div class="skills-colon">:</div>
+        <div class="skills-value">PostgreSQL, SQL, ACID transactions, row-level locking, indexed queries</div>
+
+        <div class="skills-label">Tools</div>
+        <div class="skills-colon">:</div>
+        <div class="skills-value">Git, GitHub, AWS (Basics), Postman, DSA, OOP, DBMS, OS</div>
+      </div>
+    </section>
+
+    <!-- FEATURED SOFTWARE & GAME PROJECTS -->
+    <section class="resume-section" aria-labelledby="sec-projects">
+      <h2 id="sec-projects" class="section-title">FEATURED SOFTWARE &amp; GAME PROJECTS</h2>
+
+      <!-- Project 1: Ironclad Command -->
+      <article class="project-item">
+        <div class="entry-header-row">
+          <span class="entry-title-left"><a href="https://github.com/Loki-Snape" target="_blank" rel="noopener noreferrer">Ironclad Command</a></span>
+          <span class="entry-meta-right">React.js, Node.js, Express.js, PostgreSQL, Socket.io</span>
         </div>
+        <div class="project-subtitle-row">
+          <span>Tactical 3v3 Mech Squad Warfare</span>
+        </div>
+        <ul class="resume-bullets">
+          <li>
+            Developed a real-time turn-based tactical grid battler with a 5x5 interactive battle board and server-authoritative match execution,
+            tested with around 20 concurrent matches
+          </li>
+          <li>
+            Implemented WebSocket synchronization for squad movement and action-point updates across all 6 mechs per match, plus an
+            automated ELO ranking engine
+          </li>
+        </ul>
+      </article>
 
-        <header class="text-center mb-8">
-            <h1 class="text-4xl font-extrabold text-indigo-700-light-mode mb-2">Mridul Jha</h1>
-            <p class="text-lg text-gray-600">Third-Year B.Tech Student | Computer Science & Engineering</p>
-            <div class="mt-4 header-contact-container">
-                <span class="header-contact-item"><i class="fas fa-map-marker-alt"></i>Sehore</span>
-                <span class="header-contact-item"><a href="mailto:himriduljha11@gmail.com"><i class="far fa-envelope"></i>himriduljha11@gmail.com</a></span>
-                <span class="header-contact-item"><a href="tel:+919934251701"><i class="fas fa-phone"></i>+91 9934251701</a></span>
-                <span class="header-contact-item"><a href="https://www.linkedin.com/in/mridul-jha/" target="_blank"><i class="fab fa-linkedin-in"></i>mridul-jha</a></span>
-                <span class="header-contact-item"><a href="https://github.com/Loki-Snape" target="_blank"><i class="fab fa-github"></i>Loki-Snape</a></span>
-            </div>
-        </header>
+      <!-- Project 2: Shadow Syndicate -->
+      <article class="project-item">
+        <div class="entry-header-row">
+          <span class="entry-title-left"><a href="https://github.com/Loki-Snape" target="_blank" rel="noopener noreferrer">Shadow Syndicate</a></span>
+          <span class="entry-meta-right">Node.js, Express.js, PostgreSQL, EJS, Node-Cron</span>
+        </div>
+        <div class="project-subtitle-row">
+          <span>Cyberpunk Hacker Syndicate</span>
+        </div>
+        <ul class="resume-bullets">
+          <li>
+            Developed a persistent strategy game with timed mainframe raids resolved through server-side cron workers processing approx 50+
+            scheduled jobs/day
+          </li>
+          <li>
+            Engineered an ACID-compliant transactional black market with explicit row-level locking for atomic asset trades, handling around
+            20 simultaneous trading sessions
+          </li>
+        </ul>
+      </article>
 
-        <main class="space-y-6">
-            <!-- Summary Section -->
-            <section>
-                <h2 class="section-title-line text-indigo-700-light-mode">Summary</h2>
-                <p class="text-gray-700 leading-relaxed">
-                    A third-year B.Tech student specializing in Computer Science & Engineering, with a strong foundation in web development technologies like HTML, CSS, and JavaScript. Passionate about solving problems creatively and eager to use programming skills in real-world situations.
-                </p>
-            </section>
+      <!-- Project 3: Jai's Arcade -->
+      <article class="project-item">
+        <div class="entry-header-row">
+          <span class="entry-title-left"><a href="https://github.com/Loki-Snape" target="_blank" rel="noopener noreferrer">Jai's Arcade</a></span>
+          <span class="entry-meta-right">React.js, Node.js, Express.js, PostgreSQL, HTML5 Canvas</span>
+        </div>
+        <div class="project-subtitle-row">
+          <span>Web-Based Retro Gaming Platform (In Development)</span>
+        </div>
+        <ul class="resume-bullets">
+          <li>
+            Engineered a retro arcade platform powered by a custom Vanilla JavaScript canvas game engine and interactive arcade-cabinet UI,
+            designed to support a library of 20 games
+          </li>
+          <li>
+            Designed modular game-loop architecture with arcade mechanics, user-session persistence, and global high-score tracking, with 4
+            titles fully playable and 16 more in active development
+          </li>
+        </ul>
+      </article>
 
-            <!-- Education Section -->
-            <section>
-                <h2 class="section-title-line text-indigo-700-light-mode">Education</h2>
+      <!-- Project 4: Kinetic -->
+      <article class="project-item">
+        <div class="entry-header-row">
+          <span class="entry-title-left"><a href="https://github.com/Loki-Snape" target="_blank" rel="noopener noreferrer">Kinetic</a></span>
+          <span class="entry-meta-right">React.js, Node.js, Express.js, PostgreSQL, Socket.io</span>
+        </div>
+        <div class="project-subtitle-row">
+          <span>Real-Time PERN Kanban Workspace</span>
+        </div>
+        <ul class="resume-bullets">
+          <li>
+            Architected a real-time Kanban workspace with drag-and-drop workflows, rich task metadata, and task-completion productivity
+            analytics
+          </li>
+          <li>
+            Synchronized cross-client state via Socket.io activity feeds, reflecting task updates instantly across around 15 active sessions
+          </li>
+        </ul>
+      </article>
+    </section>
 
-                <div class="mb-2">
-                    <div class="two-column-entry">
-                        <div class="left-content">
-                            <h3 class="font-semibold text-gray-800">Bachelor of Technology (B.Tech)</h3>
-                            <p class="text-indigo-600-light-mode">VIT Bhopal University</p>
-                        </div>
-                        <div class="right-content text-indigo-600-light-mode">
-                            <p>Bhopal</p>
-                            <p>August 2023 - June 2027</p>
-                        </div>
-                    </div>
-                </div>
-            </section>
+    <!-- EXPERIENCE & LEADERSHIP -->
+    <section class="resume-section" aria-labelledby="sec-experience">
+      <h2 id="sec-experience" class="section-title">EXPERIENCE &amp; LEADERSHIP</h2>
 
-            <!-- Experience Section -->
-            <section>
-                <h2 class="section-title-line text-indigo-700-light-mode">Experience</h2>
+      <!-- Experience 1 -->
+      <article class="exp-item">
+        <div class="entry-header-row">
+          <span class="exp-role">Data Analyst Associate Intern</span>
+          <span class="exp-date">Jul 2025 - Aug 2025</span>
+        </div>
+        <div class="exp-sub-row">
+          <span>Excelerate</span>
+          <span>Remote</span>
+        </div>
+        <ul class="resume-bullets">
+          <li>Cleaned and structured 6 raw datasets using PostgreSQL queries to prepare data for analysis</li>
+          <li>Created 2 interactive Power BI dashboards to surface actionable trends from the cleaned data</li>
+          <li>Translated findings into structured stakeholder reports over the 4-week internship period</li>
+        </ul>
+      </article>
 
-                <div class="mb-2">
-                    <div class="two-column-entry">
-                        <div class="left-content">
-                            <h3 class="font-semibold text-gray-800">Data Analyst Associate Intern</h3>
-                            <p class="text-indigo-600-light-mode">Excelerate - Internship</p>
-                        </div>
-                        <div class="right-content text-indigo-600-light-mode">
-                            <p>July 2025 - Present</p>
-                        </div>
-                    </div>
-                    <ul class="highlights text-gray-700">
-                        <li><strong>Focused on</strong> Data Science and Data Analysis.</li>
-                        <li>Offer Letter: <a href="https://drive.google.com/file/d/18lJCifejouWaaIov_y_i6IfZcpAx-TRm/view?usp=sharing" target="_blank" class="hover:underline">Link to Offer Letter</a></li>
-                    </ul>
-                </div>
-            </section>
+      <!-- Experience 2 -->
+      <article class="exp-item">
+        <div class="entry-header-row">
+          <span class="exp-role">President; Secretary General; PR &amp; Outreach Lead</span>
+          <span class="exp-date">Dec 2024 - May 2026</span>
+        </div>
+        <div class="exp-sub-row">
+          <span>Software Development Club, VIT Bhopal</span>
+          <span>Bhopal, India</span>
+        </div>
+        <ul class="resume-bullets">
+          <li>Led technical initiatives and coding bootcamps for 70+ members, managing club operations and cross-department coordination</li>
+          <li>Organized a technical workshop in collaboration with Chai aur Code, engaging around 50+ students in hands-on developer sessions</li>
+          <li>Drove PR and outreach initiatives as Outreach Lead, helping reach around 200+ students across the VIT Bhopal campus</li>
+        </ul>
+      </article>
+    </section>
 
-            <!-- Projects Section -->
-            <section>
-                <h2 class="section-title-line text-indigo-700-light-mode">Projects</h2>
+    <!-- EDUCATION -->
+    <section class="resume-section" aria-labelledby="sec-education">
+      <h2 id="sec-education" class="section-title">EDUCATION</h2>
+      <div class="edu-top-row">
+        <span class="edu-school">VIT Bhopal University</span>
+        <span class="edu-date">Expected Jun 2027</span>
+      </div>
+      <div class="edu-sub-row">
+        <span>B.Tech in Computer Science and Engineering</span>
+        <span class="edu-gpa">GPA: 8.96</span>
+      </div>
+      <div class="edu-coursework">
+        Relevant Coursework: Data Structures and Algorithms, DBMS, OOP, Operating Systems
+      </div>
+    </section>
 
-                <div class="mb-2">
-                    <div class="two-column-entry">
-                        <div class="left-content">
-                            <h3 class="font-semibold text-gray-800">People Counting in Crowd with Night Vision</h3>
-                        </div>
-                        <div class="right-content text-indigo-600-light-mode">
-                            <p>September 2024 - January 2025</p>
-                        </div>
-                    </div>
-                    <ul class="highlights text-gray-700">
-                        <li><strong>Developed</strong> a project that used night vision technology to count people in a crowd.</li>
-                    </ul>
-                </div>
-            </section>
+    <!-- CERTIFICATIONS -->
+    <section class="resume-section" aria-labelledby="sec-certifications">
+      <h2 id="sec-certifications" class="section-title">CERTIFICATIONS</h2>
+      <ul class="compact-list">
+        <li><strong>Google:</strong> The Bits and Bytes of Computer Networking (Aug 2025)</li>
+        <li><strong>Microsoft &amp; LinkedIn:</strong> Career Essentials in Software Development (May 2025)</li>
+        <li><strong>freeCodeCamp:</strong> Responsive Web Design (Feb 2026), JavaScript Algorithms and Data Structures (Jun 2026)</li>
+        <li><strong>NPTEL:</strong> Introduction to Machine Learning (May 2025), Marketing Analytics (May 2026)</li>
+      </ul>
+    </section>
 
-            <!-- Key Achievements Section -->
-            <section>
-                <h2 class="section-title-line text-indigo-700-light-mode">Key Achievements</h2>
-                <ul class="highlights text-gray-700">
-                    <li>Achieved 10th Rank in the Golden Pen Award hosted by pratilipi.com.</li>
-                </ul>
-            </section>
+    <!-- INTERESTS -->
+    <section class="resume-section" aria-labelledby="sec-interests">
+      <h2 id="sec-interests" class="section-title">INTERESTS</h2>
+      <ul class="compact-list">
+        <li>
+          <strong>Creative Writing</strong> - 10th Rank, Golden Pen Award, Pratilipi (Aug 2023), recognized among thousands of participants for storytelling
+          excellence
+        </li>
+        <li>
+          <strong>Creative Writing</strong> - 2nd Rank, National Writing Marathon - 4, Pratilipi (Jul 2026), nationwide competition featuring thousands of entries
+        </li>
+      </ul>
+    </section>
 
-            <!-- Skills Section -->
-            <section>
-                <h2 class="section-title-line text-indigo-700-light-mode">Skills</h2>
-                <div class="grid grid-cols-1 gap-1 text-gray-700 text-sm">
-                    <p><strong>Programming Languages:</strong> C++, HTML, CSS, JavaScript</p>
-                </div>
-            </section>
+    <!-- ACHIEVEMENTS -->
+    <section class="resume-section" aria-labelledby="sec-achievements">
+      <h2 id="sec-achievements" class="section-title">ACHIEVEMENTS</h2>
+      <ul class="compact-list">
+        <li><strong><a href="https://leetcode.com/u/Loki_Jaleel/" target="_blank" rel="noopener noreferrer">LeetCode Knight</a></strong></li>
+      </ul>
+    </section>
 
-            <!-- Certifications Section -->
-            <section>
-                <h2 class="section-title-line text-indigo-700-light-mode">Certifications</h2>
-                <ul class="highlights text-gray-700">
-                    <li>Career Essentials in Software Development (<a href="https://www.linkedin.com/learning/certificates/9d914a546eccd94693b349c57f410e8678c5e9b7dc7ce5d383e1b974b87b21bb" target="_blank" class="hover:underline">Certificate</a>) (Issued by: Microsoft and LinkedIn)</li>
-                    <li>NPTEL Online Certification (<a href="https://internalapp.nptel.ac.in/NOC/NOC25/SEM1/Ecertificates/106/noc25-cs46/Course/NPTEL25CS46S44380011204389045.pdf" target="_blank" class="hover:underline">Certificate</a>) (Issued by: NPTEL)</li>
-                    <li>GEN AI Using IBM Watsonx (<a href="https://courses.vit.skillsnetwork.site/certificates/d82faf0347794a2596197a7b2feeaed9" target="_blank" class="hover:underline">Certificate</a>) (Issued by: IBM)</li>
-                </ul>
-            </section>
+    <!-- LANGUAGES -->
+    <section class="resume-section" aria-labelledby="sec-languages">
+      <h2 id="sec-languages" class="section-title">LANGUAGES</h2>
+      <ul class="compact-list">
+        <li><strong>English</strong> - Professional</li>
+        <li><strong>Hindi</strong> - Native</li>
+        <li><strong>Maithili</strong> - Native</li>
+        <li><strong>Sanskrit</strong> - Limited Working</li>
+      </ul>
+    </section>
 
-            <!-- Interests Section -->
-            <section>
-                <h2 class="section-title-line text-indigo-700-light-mode">Interests</h2>
-                <ul class="highlights text-gray-700">
-                    <li>PR and Outreach Lead at Software Development Club: Involved in community development through outreach programs and the promotion of software solutions.</li>
-                </ul>
-            </section>
-        </main>
-
-        <footer class="text-center mt-8 p-4 text-gray-600 text-sm">
-            <p>&copy; 2025 Mridul Jha. All rights reserved.</p>
-        </footer>
-    </div>
+  </main>
 </body>
 </html>
